@@ -1,5 +1,3 @@
-## Formatting
-
 In order to format the log message you have a variety of possibilities. Yell provides 
 placeholders to enrich your message with additional information. When passing 
 the `:format` option, the following placeholders are recognized:
@@ -14,29 +12,40 @@ the `:format` option, the following placeholders are recognized:
 You can combine those placeholders as you like and the following examples should give 
 you a better understanding.
 
-### Predefined formats
+## Predefined Formats
 
 There are some already defined formats available to use:
 
+### Default Format
+
+The default formatting string looks like: `%d [%5L] %p : %m` and is used when nothing else is defined. 
+
 ```ruby
-# Default format: "%d [%5L] %p : %m"
 logger = Yell.new STDOUT, :format => Yell::DefaultFormat
 logger.info "Hello World!"
 #=> "2012-02-29T09:30:00+01:00 [ INFO] 65784 : Hello World!"
 #    ^                         ^       ^       ^
 #    ISO8601 Timestamp         Level   Pid     Message
-#
-# NOTE: You don't need to pass this one as it will be chosen by default
+```
 
-# Basic format: "%l, %d: %m"
+### Basic Format
+
+The basic formating string looks like: `%l, %d: %m`.
+
+```ruby
 logger = Yell.new STDOUT, :format => Yell::BasicFormat
 logger.info "Hello World!"
 #=> "I, 2012-02-29T09:30:00+01:00 : Hello World!"
 #    ^  ^                          ^
 #    ^  ISO8601 Timestamp          Message
 #    Level (short)
+```
 
-# Extended format: "%d [%5L] %p %h : %m"
+### Extended Format
+
+The extended formatting string looks like: `%d [%5L] %p %h : %m`.
+
+```ruby
 logger = Yell.new STDOUT, :format => Yell::ExtendedFormat
 logger.info "Hello World!"
 #=> "2012-02-29T09:30:00+01:00 [ INFO] 65784 localhost : Hello World!"
@@ -44,20 +53,23 @@ logger.info "Hello World!"
 #    ISO8601 Timestamp          Level  Pid   Hostname    Message
 ```
 
-### No formatting
+### No Format
 
 ```ruby
 logger = Yell.new STDOUT, :format => false
 logger.info "Hello World!"
 #=> "Hello World!"
+```
 
-# alternatively, you may use +Yell::NoFormat+
+Alternatively, you may use `Yell::NoFormat`
+
+```ruby
 logger = Yell.new STDOUT, :format => Yell::NoFormat
 logger.info "Hello World!"
 #=> "Hello World!"
 ```
 
-### Custom formatting
+### Define Your Own Format
 
 ```ruby
 logger = Yell.new STDOUT, :format => "%m @ %d"
@@ -65,7 +77,7 @@ logger.info "Hello World!"
 #=> "Hello World! @ 2012-02-29T09:30:00+01:00"
 ```
 
-### Alternative time format
+### Alternative Time Format
 
 ```ruby
 logger = Yell.new STDOUT, :format => Yell.format( "%d: %m", "%H:%M:%S" )
@@ -73,5 +85,5 @@ logger.info "Hello World!"
 #=> "09:30:00 : Hello World!"
 #    ^          ^
 #    ^          Message
-#    Custom time format
+#    Custom time format (Hours:Minutes:Seconds)
 ```
