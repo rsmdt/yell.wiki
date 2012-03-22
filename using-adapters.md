@@ -1,3 +1,30 @@
 # How To: Using Adapters
 
-Under construction...
+Yell allows you to attach adapters in various combinations. This document will cover their basic usage. For more advanced configurations, you continue to reading: [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/different-adapters-for-different-log-levels)
+
+## Explicit Adapter Usage
+
+Instead of defining `logger = Yell.new STDOUT`, you may also define it as follows:
+
+```ruby
+logger = Yell.new do
+  adapter STDOUT
+end
+```
+
+While logging to `STDOUT` or `STDERR` remains trivial, you will need to be more concise when logging to files. The following definitions are all equal and will result in using the build-in `File` adapter:
+
+```ruby
+# 1. Shortcut
+logger = Yell.new 'development.log'
+
+# 2. Shortcut (more concise)
+logger = Yell.new :file, 'development.log'
+
+# 3. Explicit
+logger = Yell.new do
+  adapter :file, 'development.log'
+end
+```
+
+**NOTE:** You are not able to default to the `File` adapter with the shortcut: `adapter 'development.log'. In that case, you need to tell which adapter to use.
