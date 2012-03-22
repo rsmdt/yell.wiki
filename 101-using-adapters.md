@@ -1,4 +1,4 @@
-# How To: Using Adapters
+# Yell 101 - How To: Using Adapters
 
 Yell allows you to attach adapters in various combinations. This document will cover their basic usage. For more advanced configurations, you continue to reading: [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/different-adapters-for-different-log-levels)
 
