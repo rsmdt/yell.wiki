@@ -1,4 +1,4 @@
-# Yell 101: How To Setting the Log Level
+# Yell 101 - How To: Setting the Log Level
 
 Like many other logging libraries, Yell allows you to define from which level onwards you want to write your log message. 
 
