@@ -43,7 +43,7 @@ logger = Yell.new do
 end
 ```
 
-Although you have provided `development.log` as filename, by default, the adapter will replace it with `development.YYYYMMDD.log`, e.g. `development.20121224.log`. The standard is a daily log rotate, but you are able to change that to your own likings. You only need to pass a `:date_pattern` option to the adapter, which will respect any possible string for Ruby's `strftime` method.
+Although you have provided `development.log` as filename, by default, the adapter will replace it with `development.YYYYMMDD.log`, e.g. `development.20121224.log`. The standard is a daily log rotate, but you are able to change that to your own likings. You only need to pass a `:date_pattern` option to the adapter, which will respect any possible string for Ruby's [strftime](http://www.ruby-doc.org/core-1.9.3/Time.html#method-i-strftime) method.
 
 ### Example: Rotate the log every hour
 
