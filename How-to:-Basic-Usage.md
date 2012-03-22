@@ -7,7 +7,7 @@ logger.info "Hello World!"
 #=> "2012-02-29T09:30:00+01:00 [ INFO] 65784 : Hello World!"
 #    ^                         ^       ^       ^
 #    ISO8601 Timestamp         Level   Pid     Message
-
+```
 
 Naturally, if you pass a `:filename` to Yell it will write the message in there:
 
