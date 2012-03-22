@@ -12,12 +12,15 @@ logger.info "Hello World!"
 When no arguments are given, Yell will check for `ENV['RACK_ENV']` and determine the filename from that:
 
 ```ruby
+# CHecking the RACK_ENV
 puts ENV['RACK_ENV']
 #=> "production"
 
+# Log something
 logger = Yell.new
 logger.info "Hello World!"
 
+# Tail the production.log
 # ==== production.log ===
 #=> "2012-02-29T09:30:00+01:00 [ INFO] 65784 : Hello World!"
 ```
