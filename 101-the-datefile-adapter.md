@@ -1,4 +1,4 @@
-# How To: The Datefile Adapter
+# Yell 101 - How To: The Datefile Adapter
 
 In many scenarios, you will want to have one file for each day, e.g. rollover of the log. This is where the `Datefile` adapter comes into place. A basic datefile adapter is defined as follows:
 
