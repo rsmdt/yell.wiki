@@ -10,6 +10,7 @@ logger.info "Hello World!"
 ```
 
 ## Let The ENV decide
+
 When no arguments are given, Yell will check for `ENV['RACK_ENV']` and determine the filename from that:
 
 ```ruby
