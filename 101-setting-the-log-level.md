@@ -28,7 +28,7 @@ end
 #=> "2012-02-29T09:30:00+01:00 [ WARN] 65784 : warn"
 ```
 
-## Write Within Given Ranges
+## Write Within Level Ranges
 
 Additionally to writing only on specific levels, you may pass a range to the `:level` option:
 
