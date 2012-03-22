@@ -8,8 +8,12 @@ the `:format` option, the following placeholders are recognized:
 `%d` : The ISO8601 Timestamp  
 `%L` : The log level, e.g `INFO`, `WARN`  
 `%l` : The log level (short), e.g. `I`, `W`  
-`%p` : The PID of the current process  
-`%h` : The hostname of the machine  
+`%p` : The PID of the process from where the log event occured  
+`%h` : The hostname of the machine from where the log event occured  
+`%f` : The filename from where the log event occured  
+`%n` : The line number of the file from where the log event occured  
+`%F` : The filename with path from where the log event occured  
+`%M` : The method where the log event occured  
 
 You can combine those placeholders as you like and the following examples should give 
 you a better understanding.
