@@ -43,4 +43,4 @@ logger.info "Hello World!"
 
 The message would be logged into `development.2012-week-52.log`
 
-**If you want to know more, continue to [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/different-adapters-for-different-log-levels)**
+**If you want to know more, continue to [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels)**
