@@ -38,4 +38,4 @@ logger.info "Hello World!"
 
 Alternatively, you may define `ENV['YELL_ENV']` to control the filename. If neither `YELL_ENV` or `RACK_ENV` is defined, `development` will be the default. Also, if a `log` directory exists, Yell will place the file there (only if you have not passed a filename explicitly.
 
-If you want to know more, continue to [How To: Using Adapters](https://github.com/rudionrails/yell/wiki/using-adapters)
+**If you want to know more, continue to [How To: Using Adapters](https://github.com/rudionrails/yell/wiki/using-adapters)**
