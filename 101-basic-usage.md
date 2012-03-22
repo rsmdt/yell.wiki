@@ -1,4 +1,5 @@
-# How To: Basic Usage
+# Yell 101 - How To: Basic Usage
+
 On the basics, Yell works just like any other logging library. However, it enriches your log messages to make it more readable. By default, it will format the given message as follows:
 
 ```ruby
