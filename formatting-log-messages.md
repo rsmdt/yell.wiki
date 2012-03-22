@@ -1,3 +1,5 @@
+# How To: Formatting Log Messages
+
 In order to format the log message you have a variety of possibilities. Yell provides 
 placeholders to enrich your message with additional information. When passing 
 the `:format` option, the following placeholders are recognized:
