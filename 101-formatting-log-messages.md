@@ -1,4 +1,4 @@
-# How To: Formatting Log Messages
+# Yell 101 - How To: Formatting Log Messages
 
 In order to format the log message you have a variety of possibilities. Yell provides 
 placeholders to enrich your message with additional information. When passing 
