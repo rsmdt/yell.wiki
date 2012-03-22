@@ -27,4 +27,4 @@ end
 
 **NOTE:** You are not able to default to the `File` adapter with the shortcut: `adapter 'development.log'`. In that case, you need to tell which adapter to use.
 
-If you want to know more, continue to [How To: The Datefile Adapter](https://github.com/rudionrails/yell/wiki/the-datefile-adapter)
+**If you want to know more, continue to [How To: The Datefile Adapter](https://github.com/rudionrails/yell/wiki/the-datefile-adapter)**
