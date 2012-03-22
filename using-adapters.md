@@ -27,4 +27,4 @@ logger = Yell.new do
 end
 ```
 
-**NOTE:** You are not able to default to the `File` adapter with the shortcut: `adapter 'development.log'. In that case, you need to tell which adapter to use.
+**NOTE:** You are not able to default to the `File` adapter with the shortcut: `adapter 'development.log'`. In that case, you need to tell which adapter to use.
