@@ -36,7 +36,7 @@ logger.info "Hello World!"
 
 ### Basic Format
 
-The basic formating string looks like: `%l, %d: %m`.
+The basic formating string looks like: `%l, %d: %m`
 
 ```ruby
 logger = Yell.new STDOUT, :format => Yell::BasicFormat
@@ -49,7 +49,7 @@ logger.info "Hello World!"
 
 ### Extended Format
 
-The extended formatting string looks like: `%d [%5L] %p %h : %m`.
+The extended formatting string looks like: `%d [%5L] %p %h : %m`
 
 ```ruby
 logger = Yell.new STDOUT, :format => Yell::ExtendedFormat
