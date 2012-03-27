@@ -10,4 +10,10 @@ The Yell wiki is currently under construction. There will be further entries ava
 [How To: The Datefile Adapter](https://github.com/rudionrails/yell/wiki/101-the-datefile-adapter)  
 [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels) (under construction)  
 
+## Additional Adapters
+
+Further adapters are available as separate gems and will be listed here.
+
+[Graylog2 (GELF)](https://github.com/rudionrails/yell/wiki/additional-adapters-gelf) (under construction)  
+
 You can view all of the available wiki pages here: [[https://github.com/rudionrails/yell/wiki/_pages]]
