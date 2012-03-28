@@ -19,12 +19,28 @@ logger = Yell.new 'development.log'
 # 2. Shortcut (more concise)
 logger = Yell.new :file, 'development.log'
 
-# 3. Explicit
+# 3. Block
 logger = Yell.new do
   adapter :file, 'development.log'
 end
 ```
 
 **NOTE:** You are not able to default to the `File` adapter with the shortcut: `adapter 'development.log'`. In that case, you need to tell which adapter to use.
+
+
+## Multiple Adapters in one Logger
+
+Of course, you are able to combine multiple adapters in one logger instance:
+
+```ruby
+logger = Yell.new do
+  adapter STDOUT
+  adapter :file, 'development.log'
+end
+
+logger.info "Hello World!"
+```
+
+The above example will write the log message into both adapters at the same time. However, you are able to configure adapters separately. Reading [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels) covers that topic.
 
 **If you want to know more, continue to [How To: The Datefile Adapter](https://github.com/rudionrails/yell/wiki/101-the-datefile-adapter)**
