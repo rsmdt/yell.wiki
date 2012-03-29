@@ -8,7 +8,7 @@ The Yell wiki is currently under construction. There will be further entries ava
 [How To: Formatting Log Messages](https://github.com/rudionrails/yell/wiki/101-formatting-log-messages)  
 [How To: Using Adapters](https://github.com/rudionrails/yell/wiki/101-using-adapters)  
 [How To: The Datefile Adapter](https://github.com/rudionrails/yell/wiki/101-the-datefile-adapter)  
-[How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels) (under construction)  
+[How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels)  
 
 ## Additional Adapters
 
