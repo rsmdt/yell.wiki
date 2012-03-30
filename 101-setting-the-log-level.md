@@ -43,4 +43,4 @@ end
 #=> "2012-02-29T09:30:00+01:00 [ WARN] 65784 : warn"
 ```
 
-## 
+**NOTE** Using a range like `(:info..:warn)` may only be possible with ruby 1.9.x. If that is the case, you are still able to use a numeric range, e.g. `(1..3)`.
