@@ -27,10 +27,24 @@ You may combine adapters with levels as you like. For instance: one file for eve
 
 ```ruby
 logger = Yell.new do
-  adapter :file, 'debug.log', :level => Yell.level.at(:debug) 
-  adapter :file, 'info.log', :level => Yell.level.at(:info) 
-  adapter :file, 'warn.log', :level => Yell.level.at(:warn)
-  adapter :file, 'error.log', :level => Yell.level.at(:error)
-  adapter :file, 'fatal.log', :level => Yell.level.at(:fatal)  
+  adapter :file, 'debug.log', :level => [:debug]
+  adapter :file, 'info.log',  :level => [:info] 
+  adapter :file, 'warn.log',  :level => [:warn]
+  adapter :file, 'error.log', :level => [:error]
+  adapter :file, 'fatal.log', :level => [:fatal]  
 end
 ```
+
+## General Production Logger
+
+Most times in a production environment, you don't care about `:debug` messages at all. Your logger is set to a minimum level of `:info` to begin with. Also, you want your error/critical messages to go into a separate error.log file. Also, since you don't want to end up with one big and bloated logfile and need to know roughly when something critical has been logged, you want a daily rollover of your logfiles. Here is an easy Example to achive that:
+
+```ruby
+logger = Yell.new do
+  level :info # will only pass :info and above to the adapters
+
+  adapter :datefile, 'production.log', :level => Yell.level.lte(:warn)
+  adapter :datefile, 'error.log', :level => Yell.level.gte(:error)
+end
+```
+
