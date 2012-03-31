@@ -1,6 +1,16 @@
 # Yell 101 - How To: Using Adapters
 
-Yell allows you to attach adapters in various combinations. This document will cover their basic usage. For more advanced configurations, you continue to reading: [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/different-adapters-for-different-log-levels)
+Yell allows you to attach adapters in various combinations. This document will cover their basic usage. For more advanced configurations, you continue to reading: [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/different-adapters-for-different-log-levels).
+
+Out of the box, Yell comes shipped with the following adapters:
+
+`:stdout`  : Messages will be written to STDOUT  
+`:stderr`  : Messages will be written to STDERR  
+`:file`    : Messages will be written to a file  
+`:datefile`: Messages will be written to a timestamped file  
+
+
+## Logging to STDOUT
 
 Instead of defining `logger = Yell.new STDOUT`, you may also define it as follows:
 
@@ -9,6 +19,8 @@ logger = Yell.new do
   adapter STDOUT
 end
 ```
+
+## Logging to Files
 
 While logging to `STDOUT` or `STDERR` remains trivial, you will need to be more concise when logging to files. The following definitions are all equal and will result in using the build-in `File` adapter:
 
