@@ -9,6 +9,7 @@ the `:format` option, the following placeholders are recognized:
 `%L` : The log level, e.g `INFO`, `WARN`  
 `%l` : The log level (short), e.g. `I`, `W`  
 `%p` : The PID of the process from where the log event occured  
+`%t` : The Thread ID from where the log event occured  
 `%h` : The hostname of the machine from where the log event occured  
 `%f` : The filename from where the log event occured  
 `%n` : The line number of the file from where the log event occured  
