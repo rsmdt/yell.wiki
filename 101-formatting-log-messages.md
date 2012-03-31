@@ -76,7 +76,7 @@ logger.info "Hello World!"
 #=> "Hello World!"
 ```
 
-### Define Your Own Format
+## Define Your Own Format
 
 ```ruby
 logger = Yell.new STDOUT, :format => "%m @ %d"
@@ -84,7 +84,7 @@ logger.info "Hello World!"
 #=> "Hello World! @ 2012-02-29T09:30:00+01:00"
 ```
 
-### Alternative Time Format
+## Alternative Time Format
 
 ```ruby
 logger = Yell.new STDOUT, :format => Yell.format( "%d: %m", "%H:%M:%S" )
