@@ -14,6 +14,7 @@ The Yell wiki is currently under construction. There will be further entries ava
 
 Further adapters are available as separate gems and will be listed here.
 
+[Syslog](https://github.com/rudionrails/yell/wiki/additional-adapters-syslog) (coming soon)  
 [Graylog2 (GELF)](https://github.com/rudionrails/yell/wiki/additional-adapters-gelf)    
 
 You can view all of the available wiki pages here: [[https://github.com/rudionrails/yell/wiki/_pages]]
