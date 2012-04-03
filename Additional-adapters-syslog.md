@@ -29,8 +29,8 @@ logger.info "Hello World"
 Or alternatively with the block syntax:
 
 ```ruby
-logger = Yell.new do
-  adapter :syslog
+logger = Yell.new do |l|
+  l.adapter :syslog
 end
 
 logger.info 'Hello World!'
