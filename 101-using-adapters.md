@@ -15,8 +15,8 @@ Out of the box, Yell comes shipped with the following adapters:
 Instead of defining `logger = Yell.new STDOUT`, you may also define it as follows:
 
 ```ruby
-logger = Yell.new do
-  adapter STDOUT
+logger = Yell.new do |l|
+  l.adapter STDOUT
 end
 ```
 
@@ -32,8 +32,8 @@ logger = Yell.new 'development.log'
 logger = Yell.new :file, 'development.log'
 
 # 3. Block
-logger = Yell.new do
-  adapter :file, 'development.log'
+logger = Yell.new do |l|
+  l.adapter :file, 'development.log'
 end
 ```
 
@@ -45,9 +45,9 @@ end
 Of course, you are able to combine multiple adapters in one logger instance:
 
 ```ruby
-logger = Yell.new do
-  adapter STDOUT
-  adapter :file, 'development.log'
+logger = Yell.new do |l|
+  l.adapter STDOUT
+  l.adapter :file, 'development.log'
 end
 
 logger.info "Hello World!"
