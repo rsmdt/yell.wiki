@@ -1,36 +1,65 @@
-# Writing Your Own Adapter (work in Progress)
+# Writing Your Own Adapter
 
-Writing an adapter is really easy. Before you start, you might want to read the [Yell::Adapters::Base](https://github.com/rudionrails/yell/blob/master/lib/yell/adapters/base.rb) class to get familiar with it.
+When writing an own adapter, you need to inherit form the [Yell::Adapters::Base](https://github.com/rudionrails/yell/blob/master/lib/yell/adapters/base.rb) class. It will provide you with the required API and provides the following methods:  
 
-In order to implement your own adapter, it should inherit from `Yell::Adapters::Base`. The following example will implement an adapter that simply calls `puts` upon writing a message. 
+`write`: Handle the log event  
+`setup`: Use that to initialize the adapter (optional)  
+`close`: Close the file or database handle (optional)  
+
+To connect it with Yell, you will need to call `register` on the `Yell::Adapters` module.
+
+The following example will demonstrate how to define and register a simple adapter that prints messages to `STDOUT`:
 
 ```ruby
-class MyPutsAdapter < Yell::Adapters::Base
-  # The close method must be implemented - even though it does 
-  # nothing in this example. It is used to close an IO stream, 
-  # a database connection or any foreign function interface that
-  # you are sending a log message to. 
-  def close
-    puts "Going to close"
+require 'yell'
+
+class MyAdapter < Yell::Adapters::Base
+  # Provides us with the :format method
+  include Yell::Formatter::Helpers
+
+  # Setup is called in your adapters initializer. You are not required to
+  # define this method if you have no need for special settings. However, here 
+  # it's used to set the initial message format.
+  setup do |options|
+    self.format = options[:format]
   end
 
-  private
+  # Defining write is mandatory. Its the main adapter method and receives the log 
+  # event. Here, we use the already set `format` (in the setup) to get a pretty
+  # message out of the log event. Then, we simply print it to `STDOUT`.
+  write do |event|
+    message = format.format( event )
 
-  # The Write method is where the magic happens. It receives a
-  # Yell::Event instance.
-  def write!( event )
-    puts event.message
+    STDOUT.puts message
+  end
+
+  # Close is reserved for closing a file handle or database connection - it takes no 
+  # arguments. You are not required to define this method if you have no need for it. 
+  close do
+    # ... nothing to close ...
   end
 end
 
-# Lastly, you need to register the just created adapter to Yell.
-Yell::Adapters.register( :puts, MyPutsAdapter )
+# Register the newly written adapter with Yell
+Yell::Adapters.register :my_adapter, MyAdapter
 ```
 
-You can call the above example as follows:
+Now we can use this adapter just like any other:
 
 ```ruby
-logger = Yell.new :puts
+logger = Yell.new :my_adapter
 logger.info "Hello World"
-#=> Hello World
+#=> "2012-02-29T09:30:00+01:00 [ INFO] 65784 : Hello World!"
+
+# Since we included the :format helper, we can use it like so:
+logger = Yell.new :my_adapter, :format => Yell::BasicFormat
+logger.info "Hello World"
+#=> "I, 2012-02-29T09:30:00+01:00 : Hello World!"
+
+# Also, the block syntax
+logger = Yell.new do |l|
+  l.adapter :my_adapter, :format => Yell::BasicFormat
+end
+logger.info "Hello World"
+#=> "I, 2012-02-29T09:30:00+01:00 : Hello World!"
 ```
