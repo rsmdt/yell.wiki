@@ -1,7 +1,5 @@
 # Welcome to the Yell wiki!
 
-The Yell wiki is currently under construction. There will be further entries available on how to fully utilize this gem.
-
 ## Yell 101
 [How To: Basic Usage](https://github.com/rudionrails/yell/wiki/101-basic-usage)  
 [How To: Setting The Log Level](https://github.com/rudionrails/yell/wiki/101-setting-the-log-level)  
