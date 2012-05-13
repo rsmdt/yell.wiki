@@ -36,3 +36,5 @@ Now, given your the configuration is placed in `config/yell.yml`, you can initia
 ```ruby
 Yell.load! 'config/yell.yml'
 ```
+
+**NOTE** If you are running `yell-rails`, the gem will expect a configuration file in `config/yell.yml` or otherwise will prompt you to create one there. In case a YAML file is present, it will initialize the Rails logger from that location.
