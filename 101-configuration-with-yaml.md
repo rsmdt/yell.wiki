@@ -29,4 +29,4 @@ production:
         :filename: 'log/error.log'
 ```
 
-Basically, it means that Yell will write any messages for the **development** environment into the `development.log` file. For the **production** environment it will write any messages from `:info` to `:warn` into the `production.YYYY-MM-DD.log` file and any messages from `:error` onwards into the `error.YYY-MM-DD.log` file. `YYYY-MM-DD` means the Year-month-date of your current tim format.
+Basically, it means that Yell will write any messages for the **development** environment into the `development.log` file. For the **production** environment it will write any messages from `:info` to `:warn` into the `production.YYYY-MM-DD.log` file and any messages from `:error` onwards into the `error.YYY-MM-DD.log` file. `YYYY-MM-DD` means the Year-month-date of your current time format.
