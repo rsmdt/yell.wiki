@@ -1,6 +1,8 @@
 # Yell 101 - How To: Configuration with YAML
 
-Since version 0.10.0 you may configure Yell via a YAML file. You may place it into `config/yell.yml`. A regular config may look like so:
+Since version 0.10.0 you may configure Yell via a YAML file. You may place it into `config/yell.yml`. 
+
+A regular config may look like so:
 
 ```ruby
 # config/yell.yml
@@ -30,4 +32,4 @@ Now, given your the configuration is placed in `config/yell.yml`, you can initia
 Yell.load! 'config/yell.yml'
 ```
 
-**NOTE** If you are running `yell-rails`, the gem will expect a configuration file in `config/yell.yml` or otherwise will prompt you to create one there. In case a YAML file is present, it will initialize the Rails logger from that location.
+**NOTE** If you are using the `yell-rails` gem, it will expect a configuration file in `config/yell.yml` or otherwise will prompt you to create one. In case a YAML file is present, it will initialize the Rails logger from that location.
