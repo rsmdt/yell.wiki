@@ -24,7 +24,7 @@ class MyAdapter < Yell::Adapters::Base
     self.format = options[:format]
   end
 
-  # Defining write is mandatory. Its the main adapter method and receives the log 
+  # Defining write is mandatory. It's the main adapter method and receives the log 
   # event. Here, we use the already set `format` (in the setup) to get a pretty
   # message out of the log event. Then, we simply print it to `STDOUT`.
   write do |event|
