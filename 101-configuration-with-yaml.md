@@ -1,6 +1,6 @@
 # Yell 101 - How To: Configuration with YAML
 
-Since version 0.10.0 you may configure Yell via a YAML file. You may place it into `config/yell.yml`. 
+Since version 0.10.0 you can configure Yell via a YAML file. You may place it into `config/yell.yml`. 
 
 A regular config may look like so:
 
