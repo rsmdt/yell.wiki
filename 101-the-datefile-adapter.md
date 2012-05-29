@@ -43,4 +43,16 @@ logger.info "Hello World!"
 
 The message would be logged into `development.2012-week-52.log`
 
+## Experimental: Automatic cleanup of the log directory
+
+There is a - sort-of experimental - option that you can pass to keep your logiles in check:
+
+```ruby
+logger = Yell.new do |l|
+  l.adapter :datefile, 'development.log', :keep => 5
+end
+```
+
+As usual, the datefile adapter will roll your files over, but this time the `:keep` option will cleanup any datefile logs (of the same pattern as the current one) and only hold on to the given number.
+
 **If you want to know more, continue to [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels)**
