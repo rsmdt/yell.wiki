@@ -55,4 +55,26 @@ end
 
 As usual, the datefile adapter will roll your files over, but this time the `:keep` option will cleanup any datefile logs (of the same pattern as the current one) and only hold on to the given number.
 
+## Experimental: Symlink to the original filename (since v0.12.0)
+
+Another - sort of experimental - option is to have the originally given filename symlinked to the current timestamped filename.
+
+```ruby
+logger = Yell.new do |l|
+  l.adapter :datefile, 'development.log', :symlink_original_filename => true
+end
+```
+
+Now, when you start logging, the regular timestamped file will be created as well as a symlink to `development.log` from the above example.
+
+```console
+ls -l
+
+development.20120629.log
+development.log -> development.20120629.log
+```
+
+Upon rollover, the symlink will be reset. This feature is helpful if you are running periodic log analytics (to fetch errors, for instance) and you don't want to tell that other script to use a different file depending on your date pattern.
+
+
 **If you want to know more, continue to [How To: Different Adapters for Different Log Levels](https://github.com/rudionrails/yell/wiki/101-different-adapters-for-different-log-levels)**
