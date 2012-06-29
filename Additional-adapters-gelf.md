@@ -75,3 +75,11 @@ logger = Yell.new :gelf
 logger.info "Hello World", "_thread_id" => Thread.current.object_id, 
                            "_current_user_id" => current_user.id
 ```
+
+If you are savvy with how Graylog2 works you can pass in any keys (even the pre-defined ones)
+
+```ruby
+logger = Yell.new :gelf
+
+logger.info 'short_message' => 'Hello World', 'long_message' => 'Really long message'
+```
