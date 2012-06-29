@@ -43,7 +43,7 @@ logger.info "Hello World!"
 
 The message would be logged into `development.2012-week-52.log`
 
-## Experimental: Automatic cleanup of the log directory
+## Experimental: Automatic cleanup of the log directory (since v0.11.0)
 
 There is a - sort-of experimental - option that you can pass to keep your logiles in check:
 
