@@ -43,7 +43,7 @@ logger.info "Hello World!"
 
 The message would be logged into `development.2012-week-52.log`
 
-## Experimental: Automatic cleanup of the log directory (since v0.11.0)
+## Automatic cleanup of the log directory
 
 There is a - sort-of experimental - option that you can pass to keep your logiles in check:
 
@@ -55,13 +55,13 @@ end
 
 As usual, the datefile adapter will roll your files over, but this time the `:keep` option will cleanup any datefile logs (of the same pattern as the current one) and only hold on to the given number.
 
-## Experimental: Symlink to the original filename (since v0.12.0)
+## Symlink to the original filename
 
 Another - sort of experimental - option is to have the originally given filename symlinked to the current timestamped filename.
 
 ```ruby
 logger = Yell.new do |l|
-  l.adapter :datefile, 'development.log', :symlink_original_filename => true
+  l.adapter :datefile, 'development.log', :symlink => true
 end
 ```
 
