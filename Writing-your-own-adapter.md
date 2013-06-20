@@ -15,7 +15,8 @@ require 'yell'
 
 class MyAdapter < Yell::Adapters::Base
   # Provides us with the :format method
-  include Yell::Formatter::Helpers
+  include Yell::Helpers::Base
+  include Yell::Helpers::Formatter
 
   # Setup is called in your adapters initializer. You are not required to
   # define this method if you have no need for special settings. However, here 
