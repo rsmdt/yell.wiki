@@ -84,6 +84,21 @@ logger.info "Hello World!"
 #=> "Hello World! @ 2012-02-29T09:30:00+01:00"
 ```
 
+**Note**: File based placeholders (`%f`, `%n`, `%F`, `%M`) will be empty unless the desired levels are set using the `trace` option.
+
+```ruby
+# trace not set
+logger = Yell.new STDOUT, :format => "%F:%n %m", :level => [:debug, :info, :warn, :error, :fatal]
+logger.info "Hello World!"
+#=> ": Hello World!"
+
+# trace set
+levels = [:debug, :info, :warn, :error, :fatal]
+logger = Yell.new STDOUT, :format => "%F:%n %m", :trace => levels, :level => levels
+logger.info "Hello World!"
+#=> "/path/to/file.rb:3 Hello World!"
+```
+
 ## Alternative Time Format
 
 ```ruby
