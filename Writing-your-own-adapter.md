@@ -29,7 +29,7 @@ class MyAdapter < Yell::Adapters::Base
   # event. Here, we use the already set `format` (in the setup) to get a pretty
   # message out of the log event. Then, we simply print it to `STDOUT`.
   write do |event|
-    message = format.format( event )
+    message = format.call(event)
 
     STDOUT.puts message
   end
