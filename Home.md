@@ -15,7 +15,6 @@ Further adapters are available as separate gems and will be listed here.
 
 [Syslog](https://github.com/rudionrails/yell/wiki/additional-adapters-syslog)  
 [Graylog2 (GELF)](https://github.com/rudionrails/yell/wiki/additional-adapters-gelf)  
-[Fluentd](https://github.com/red5studios/yell-adapters-fluentd)  
 
 ## Development
 [How To: Writing Your Own Adapter](https://github.com/rudionrails/yell/wiki/Writing-your-own-adapter)
